@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | My Computing Journey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header with site title -->
+  <header>
+    <p class="site-title">My Computing Journey</p>
+    <p class="tagline">One student’s route through the world of computing.</p>
+  </header>
+
+  <!-- Navigation: icon links -->
+  <nav aria-label="Main menu">
+    <ul>
+      <li><a href="index.html" title="Home"><img src="images/icon-home.svg" alt="Home"></a></li>
+      <li><a href="about.html" title="About Me"><img src="images/icon-about.svg" alt="About Me"></a></li>
+      <li><a href="topics.html" title="Computing Topics"><img src="images/icon-topics.svg" alt="Computing Topics"></a></li>
+      <li><a href="contact.html" title="Contact" aria-current="page"><img src="images/icon-contact.svg" alt="Contact"></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h1>Contact</h1>
+      <p>Have a question or feedback about this website? Send us a message.</p>
+    </section>
+
+    <section class="contact-grid">
+
+      <!-- Contact form (the one form) -->
+      <section class="panel">
+        <h2>Send a message</h2>
+        <form action="#" method="post">
+          <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </p>
+          <p>
+            <button class="button" type="submit">Send message</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- Side column: reliable websites and page links -->
+      <section class="side">
+        <section class="card">
+          <h2>Two reliable websites</h2>
+          <ul class="link-list">
+            <li><a href="https://www.computerhistory.org/" target="_blank" rel="noopener noreferrer">Computer History Museum</a>: stories and timelines about the history of computing.</li>
+            <li><a href="https://www.britannica.com/biography/Alan-Turing" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica: Alan Turing</a>: a trusted article on a computing pioneer.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Back to the other pages</h2>
+          <ul class="link-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="topics.html">Computing Topics</a></li>
+          </ul>
+        </section>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Footer with names and section -->
+ <footer>
+    <p>1D</p>
+    <p>CC 101 Final Project, Group 4</p>
+  </footer>
+</body>
+</html>

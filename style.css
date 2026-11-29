@@ -1,0 +1,127 @@
+/* ===== My Computing Journey: style.css =====
+   Idea: the site is a route map. Each page is a "stop" on the line. */
+
+/* 1. Colors and basics */
+:root {
+  --bg: #EAF2EF;      /* pale mint-grey page background */
+  --ink: #0F2A3D;     /* deep blue-green text */
+  --teal: #0E7C86;    /* main accent */
+  --amber: #FFB703;   /* highlights */
+  --berry: #A3144F;   /* accent for text links */
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 1.125rem;       /* 18px, easy to read */
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* faint dot grid, like map paper */
+  background-image: radial-gradient(#C3D6D1 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0 0 .6rem; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.3rem; color: var(--teal); }
+p { margin: 0 0 1rem; max-width: 65ch; }
+a { color: var(--berry); font-weight: bold; }
+a:focus, button:focus, input:focus, textarea:focus { outline: 3px solid var(--amber); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* 2. Header and icon navigation */
+header { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 0; text-align: center; }
+.site-title {
+  display: inline-block; margin: 0; padding: 0 .6rem; border-radius: 6px;
+  font-size: 2rem; background: var(--amber);
+}
+.tagline { margin: .3rem auto 0; }
+
+nav { max-width: 1000px; margin: 1.25rem auto 0; padding: 0 1.25rem; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 1rem; }
+nav a {
+  display: flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--teal);
+}
+nav img { width: 1.7rem; height: 1.7rem; }
+nav a:hover { background: var(--amber); }
+nav a[aria-current="page"] { background: var(--amber); box-shadow: 3px 3px 0 var(--ink); }
+
+/* 3. Layout pieces */
+main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+main > section { margin-bottom: 3rem; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+
+/* Panels, cards, and profiles share one "leaf" shape, our signature */
+.panel, .card, .profile {
+  background: var(--white);
+  border: 3px solid var(--ink); border-radius: 6px 28px 6px 28px;
+}
+.panel { padding: 1.5rem 1.75rem; box-shadow: 6px 6px 0 var(--teal); }
+.card { padding: 1.25rem 1.5rem; box-shadow: 6px 6px 0 var(--amber); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.stack { display: grid; gap: 1.5rem; }
+
+.button {
+  display: inline-block; padding: .7rem 1.4rem; border-radius: 999px;
+  background: var(--ink); color: var(--white); text-decoration: none;
+  box-shadow: 4px 4px 0 var(--amber);
+}
+.button:hover { background: var(--teal); }
+
+/* 4. About page: member profiles */
+.members { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; }
+.profile { padding: 1.5rem; box-shadow: 6px 6px 0 var(--teal); }
+.profile:nth-child(even) { box-shadow: 6px 6px 0 var(--amber); }
+.profile h2 { font-size: 1.5rem; }
+.profile h3 { font-size: 1.1rem; margin-top: 1.1rem; }
+.profile p { margin-bottom: .5rem; }
+.profile ul, .profile ol { margin: 0; padding-left: 1.4rem; }
+.photo {
+  width: 7rem; height: 7rem; object-fit: cover;
+  border-radius: 50%; margin-bottom: .75rem;
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--amber);
+}
+
+/* 5. Topics page */
+table { width: 100%; border-collapse: collapse; background: var(--white); border: 3px solid var(--ink); }
+th, td { padding: .75rem 1rem; text-align: left; border-bottom: 2px solid var(--bg); vertical-align: top; }
+th { background: var(--ink); color: var(--white); }
+.timeline { list-style: none; padding: 0 0 0 1.5rem; border-left: 6px solid var(--teal); }
+.timeline li { position: relative; margin-bottom: 1rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: -2.1rem; top: .55rem;
+  width: 1rem; height: 1rem; border-radius: 50%; background: var(--amber); border: 3px solid var(--ink);
+}
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+
+/* 6. Contact page */
+form { display: grid; gap: 1rem; }
+form p { margin: 0; }
+label { display: block; font-weight: bold; }
+input, textarea {
+  width: 100%; padding: .7rem; font: inherit; color: var(--ink);
+  background: var(--white); border: 3px solid var(--ink); border-radius: 6px;
+}
+textarea { min-height: 9rem; resize: vertical; }
+button.button { border: 0; font: inherit; cursor: pointer; }
+.contact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: start; }
+.side { display: grid; gap: 1.5rem; }
+.link-list { list-style: none; margin: 0; padding: 0; }
+.link-list li { margin-bottom: .9rem; }
+
+/* 7. Footer */
+footer { background: var(--ink); color: var(--white); padding: 1.5rem 1.25rem; text-align: center; }
+footer p { margin: 0 auto .3rem; }
+
+/* 8. Tablets and phones */
+@media (max-width: 760px) {
+  h1 { font-size: 2rem; }
+  .hero, .parts, .contact-grid { grid-template-columns: 1fr; }
+  nav ul { gap: .75rem; }
+  nav a { width: 3.25rem; height: 3.25rem; }
+  th, td { padding: .6rem; }
+}
